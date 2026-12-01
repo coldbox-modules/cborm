@@ -31,7 +31,7 @@
         "BOXLANG_DEBUG":true
     },
     "scripts":{
-        "onServerInitialInstall":"install bx-mysql,bx-derby,${BXORM_PACKAGE:bx-orm@be} --noSave"
+        "onServerInitialInstall":"install bx-mysql,bx-derby,${BXORM_PACKAGE:bx-orm@2} --noSave"
     },
     "-trace":true
 }
