@@ -99,11 +99,11 @@ box install cborm
 
 ### Trying the cborm 6 pre-release
 
-Until 6.0.0 is final, pre-releases (`6.0.0-beta.1`, `6.0.0-beta.2`, ...) are published for testing. Ask for one by version, with a bx-orm 2 pre-release:
+Until 6.0.0 is final, pre-releases (`6.0.0-beta.1`, `6.0.0-beta.2`, ...) are published for testing. Ask for one by version, and install bx-orm 2:
 
 ```bash
 box install cborm@6.0.0-beta.1
-box install bx-orm@2.0.0-beta.1
+box install bx-orm@2
 ```
 
 See the [releases page](https://github.com/coldbox-modules/cborm/releases) for the latest one and its notes. Pre-releases are for testing, not production.

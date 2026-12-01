@@ -143,7 +143,7 @@ jobs:
           {
             echo "Pre-release of ${MODULE_ID} ${VERSION} for testing. Not for production."
             echo ""
-            echo "Install: \`box install ${MODULE_ID}@${VERSION}\` (it needs a bx-orm 2.0.0 pre-release)."
+            echo "Install: \`box install ${MODULE_ID}@${VERSION}\` (it requires bx-orm 2)."
             echo ""
             awk '/^## \[Unreleased\]/{found=1; next} found && /^## \[/{exit} found' changelog.md
           } > .prerelease-notes.md
