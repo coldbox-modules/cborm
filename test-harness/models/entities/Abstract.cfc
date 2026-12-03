@@ -4,6 +4,7 @@ component mappedSuperClass="true" {
 		name      ="website"
 		inject    ="id:WireBoxURL"
 		persistent="false";
+
 	property name="testValue" notnull="false";
 
 	function init(){

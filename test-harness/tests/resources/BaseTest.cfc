@@ -3,7 +3,7 @@
  * Place any helpers or traits for all integration tests here.
  */
 component
-	extends   ="coldbox.system.testing.BaseTestCase"
+	extends="coldbox.system.testing.BaseTestCase"
 	appMapping="/root"
 	autowire
 {
@@ -33,14 +33,6 @@ component
 				transaction action="rollback";
 			}
 		}
-	}
-
-	function notCF(){
-		return !isAdobe();
-	}
-
-	function notBoxLang(){
-		return !isBoxLang();
 	}
 
 }

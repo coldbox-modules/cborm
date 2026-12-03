@@ -47,22 +47,27 @@ If you discover a security vulnerability, please send an email to the developmen
 
 Please make sure your code runs on the following Engines:
 
-- BoxLang 1.+ (Preferred)
-- Adobe ColdFusion 2023+
+- BoxLang 1.18.0+ with the `bx-orm` 2 module
+- BoxLang with `bx-compat-cfml` (CFML applications)
+
+## Branches and Pre-Releases
+
+- `next` is where cborm 6 is built and tested. Send pull requests for cborm 6 to `next`.
+- Maintainers publish pre-releases (`6.0.0-beta.N`) from `next` by hand: GitHub **Actions > Pre-Release (next) > Run workflow** on the `next` branch, choosing the label (`alpha`, `beta` or `rc`). The workflow runs the tests, picks the next free number from the existing tags, uploads the build to downloads.ortussolutions.com and ForgeBox, tags the commit and creates a GitHub pre-release. It never changes the changelog, `development` or the stable release.
+- cborm 6 uses the published bx-orm 2 module.
+- When 6.0.0 is final, `next` is merged into `development` through a pull request and released as usual.
 
 ## Coding Styles & Formatting
 
-Make sure all code is formatted
+Make sure all code is formatted. cborm uses the BoxLang formatter (`boxlang format`, BoxLang 1.20+) with the rules in `.bxformat.json`.
 
 ```bash
 # Format everything
 box run-script format
 
-# Start a watcher, type away, save and auto-format for you
-box run-script format: watch
+# Check formatting without changing files (what CI runs)
+box run-script format:check
 ```
-
-We recommend that anytime you hack on the core you start the formatter watcher (`box run-script format:watch`). This will monitor your changes and auto-format your code for you.
 
 You can also see the Ortus Coding Standards you must follow here: https://github.com/Ortus-Solutions/coding-standards.
 

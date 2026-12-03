@@ -1,4 +1,4 @@
-﻿component extends="tests.resources.BaseTest" {
+component extends="tests.resources.BaseTest" {
 
 	function beforeTests(){
 		super.beforeTests();
@@ -20,6 +20,7 @@
 		var t = ormservice.init( "User" ).countByLastName( "majano" );
 		assert( 1 eq t, "CountBylastName" );
 	}
+
 	function testFindByDynamically(){
 		// Test simple Equals
 		var t = ormservice.findByLastName( "majano" );
@@ -62,10 +63,9 @@
 	}
 
 	function testFindByDynamicallyFailure(){
-		expectException( "HQLQueryException" );
+		expectException( "orm.query.parameter" );
 		var t = ormservice.findByLastName();
 	}
-
 
 	function testNew(){
 		var user = ormservice.new();
@@ -144,7 +144,8 @@
 		var count = ormService.count();
 		assertTrue( count gt 0 );
 
-		var count = ormService.count( "firstname='luis'" );
+		// HQL property names are case-sensitive in Hibernate 6+
+		var count = ormService.count( "firstName='luis'" );
 		assertEquals( 1, count );
 	}
 
@@ -164,7 +165,6 @@
 		var test = ormservice.findAllWhere( { firstName : "Luis" } );
 		assertEquals( 1, arrayLen( test ) );
 	}
-
 
 	function testGetKey(){
 		var test = ormservice.getKey( entityName = "User" );
@@ -187,11 +187,22 @@
 	}
 
 	function testConvertIDValueToJavaType(){
+		// bx-orm converts ids itself: idCast() only normalizes to an array
 		var test = ormservice.convertIDValueToJavaType( id = 1 );
-		assertEquals( [ 1 ], test );
+		expect( test ).toBe( [ "1" ] );
 
 		var test = ormservice.convertIDValueToJavaType( id = [ "1", "2", "3" ] );
-		assertEquals( [ 1, 2, 3 ], test );
+		expect( test ).toBe( [ "1", "2", "3" ] );
+	}
+
+	function testGetRestrictions(){
+		var r = ormservice.getRestrictions();
+		expect(
+			ormservice
+				.newCriteria()
+				.add( r.isEq( "lastName", "majano" ) )
+				.count()
+		).toBe( 1 );
 	}
 
 	function testConvertValueToJavaType(){

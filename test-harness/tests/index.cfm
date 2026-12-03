@@ -2,21 +2,21 @@
 	// No cf debugging
 	cfsetting( showdebugoutput="false" );
 	// GLOBAL VARIABLES
-	ASSETS_DIR = expandPath( "/testbox/system/reports/assets" );
+	ASSETS_DIR      = expandPath( "/testbox/system/reports/assets" );
 	TESTBOX_VERSION = new testbox.system.TestBox().getVersion();
 	// TEST LOCATIONS -> UPDATE AS YOU SEE FIT
-	rootMapping = "/tests";
+	rootMapping     = "/tests";
 
 	// Local Variables
-	rootPath 	= expandPath( rootMapping );
-	targetPath 	= rootPath;
+	rootPath   = expandPath( rootMapping );
+	targetPath = rootPath;
 
 	// Incoming Navigation
 	param name="url.path" default="";
-	if( len( url.path ) ){
+	if ( len( url.path ) ) {
 		targetPath = getCanonicalPath( rootpath & "/" & url.path );
 		// Avoid traversals, reset to root
-		if( !findNoCase( rootpath, targetPath ) ){
+		if ( !findNoCase( rootpath, targetPath ) ) {
 			targetPath = rootpath;
 		}
 	}
@@ -24,9 +24,9 @@
 	// Get the actual execution path
 	executePath = rootMapping & ( len( url.path ) ? "/#url.path#" : "/" );
 	// Execute an incoming path
-	if( !isNull( url.action ) ){
-		if( directoryExists( targetPath ) ){
-			writeOutput( "#new testbox.system.TestBox( directory=executePath ).run()#" );
+	if ( !isNull( url.action ) ) {
+		if ( directoryExists( targetPath ) ) {
+			writeOutput( "#new testbox.system.TestBox( directory = executePath ).run()#" );
 		} else {
 			writeOutput( "<h2>Invalid Directory: #encodeForHTML( targetPath )#</h2>" );
 		}
@@ -37,7 +37,7 @@
 	qResults = directoryList( targetPath, false, "query", "", "name" );
 
 	// Calculate the back navigation path
-	if( len( url.path ) ){
+	if ( len( url.path ) ) {
 		backPath = url.path.listToArray( "/\" );
 		backPath.pop();
 		backPath = backPath.toList( "/" );
@@ -90,7 +90,12 @@
 				Below is a listing of the runners matching the "runner*.(cfm|bxm)" pattern.
 			</p>
 
-			<cfset runners = directoryList( targetPath, false, "query", "runner*.cfm|runner*.bxm" )>
+			<cfset runners = directoryList(
+	targetPath,
+	false,
+	"query",
+	"runner*.cfm|runner*.bxm"
+)>
 			<cfif runners.recordCount eq 0>
 				<p class="alert alert-warning">No runners found in this directory</p>
 			<cfelse>
@@ -136,13 +141,9 @@
 
 					<cfloop query="qResults">
 						<!--- Skip . folder file names and runners and Application.bx, cfc--->
-						<cfif
-							refind( "^\.", qResults.name )
-							OR
-							( listLast( qresults.name, ".") eq "cfm" OR listLast( qresults.name, ".") eq "bxm" )
-							OR
-							( qResults.name eq "Application.cfc" OR qResults.name eq "Application.bx" )
-						>
+						<cfif refind( "^\.", qResults.name ) OR
+		( listLast( qresults.name, "." ) eq "cfm" OR listLast( qresults.name, "." ) eq "bxm" ) OR
+	( qResults.name eq "Application.cfc" OR qResults.name eq "Application.bx" )>
 							<cfcontinue>
 						</cfif>
 
@@ -154,7 +155,7 @@
 								&##x271A; #qResults.name#
 							</a>
 							<br />
-						<cfelseif listLast( qresults.name, ".") eq "cfm" OR listLast( qresults.name, ".") eq "bxm">
+						<cfelseif listLast( qresults.name, "." ) eq "cfm" OR listLast( qresults.name, "." ) eq "bxm">
 							<a
 								class="btn btn-primary btn-sm my-1"
 								href="#executePath & "/" & qResults.name#"
@@ -163,11 +164,9 @@
 								#qResults.name#
 							</a>
 							<br />
-						<cfelseif
-							listLast( qresults.name, ".") eq "cfc" OR listLast( qresults.name, ".") eq "bx"
-						>
+						<cfelseif listLast( qresults.name, "." ) eq "cfc" OR listLast( qresults.name, "." ) eq "bx">
 							<a
-								<cfif listLast( qresults.name, ".") eq "bx">
+								<cfif listLast( qresults.name, "." ) eq "bx">
 									data-bx="true"
 									class="btn btn-success btn-sm my-1"
 								<cfelse>

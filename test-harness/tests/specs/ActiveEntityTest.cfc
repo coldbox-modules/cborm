@@ -1,4 +1,4 @@
-﻿component extends="tests.resources.BaseTest" {
+component extends="tests.resources.BaseTest" {
 
 	function beforeTests(){
 		super.beforeTests();
@@ -55,6 +55,7 @@
 		t = activeUser.countByLastName( "majano" );
 		assert( 1 eq t, "CountBylastName" );
 	}
+
 	function testFindByDynamically(){
 		t = activeUser.findAllByLastNameLessThanEquals( "Majano" );
 		assert( arrayLen( t ), "Conditionals LessThanEquals" );
@@ -99,7 +100,7 @@
 	}
 
 	function testFindByDynamicallyFailure(){
-		expectException( "HQLQueryException" );
+		expectException( "orm.query.parameter" );
 		t = activeUser.findByLastName();
 	}
 
@@ -166,11 +167,7 @@
 
 	function testSave(){
 		// mocks
-		if ( isBoxLang() ) {
-			mockEventHandler = getMockBox().createEmptyMock( "cborm.models.BXEventHandler" );
-		} else {
-			mockEventHandler = getMockBox().createEmptyMock( "cborm.models.EventHandler" );
-		}
+		mockEventHandler = getMockBox().createEmptyMock( "cborm.models.EventHandler" );
 
 		mockEventHandler.$( "preSave" );
 		mockEventHandler.$( "postSave" );
@@ -304,7 +301,6 @@
 		test = activeUser.findAllWhere( { firstName : "Luis" } );
 		assertEquals( 1, arrayLen( test ) );
 	}
-
 
 	function testGetKey(){
 		test = activeUser.getKey( entityName = "User" );

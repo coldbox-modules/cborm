@@ -1,20 +1,20 @@
 <bx:script>
 	// GLOBAL VARIABLES
-	ASSETS_DIR = expandPath( "/testbox/system/reports/assets" );
+	ASSETS_DIR      = expandPath( "/testbox/system/reports/assets" );
 	TESTBOX_VERSION = new testbox.system.TestBox().getVersion();
 	// TEST LOCATIONS -> UPDATE AS YOU SEE FIT
-	rootMapping = "/tests/";
+	rootMapping     = "/tests/";
 
 	// Local Variables
-	rootPath 	= expandPath( rootMapping );
-	targetPath 	= rootPath;
+	rootPath   = expandPath( rootMapping );
+	targetPath = rootPath;
 
 	// Incoming Navigation
 	param name="url.path" default="";
-	if( len( url.path ) ){
+	if ( len( url.path ) ) {
 		targetPath = getCanonicalPath( rootpath & "/" & url.path );
 		// Avoid traversals, reset to root
-		if( !findNoCase( rootpath, targetPath ) ){
+		if ( !findNoCase( rootpath, targetPath ) ) {
 			targetPath = rootpath;
 		}
 	}
@@ -22,9 +22,9 @@
 	// Get the actual execution path
 	executePath = rootMapping & ( len( url.path ) ? "/#url.path#" : "/" );
 	// Execute an incoming path
-	if( !isNull( url.action ) ){
-		if( directoryExists( targetPath ) ){
-			writeOutput( "#new testbox.system.TestBox( directory=executePath ).run()#" );
+	if ( !isNull( url.action ) ) {
+		if ( directoryExists( targetPath ) ) {
+			writeOutput( "#new testbox.system.TestBox( directory = executePath ).run()#" );
 		} else {
 			writeOutput( "<h2>Invalid Directory: #encodeForHTML( targetPath )#</h2>" );
 		}
@@ -35,7 +35,7 @@
 	qResults = directoryList( targetPath, false, "query", "", "name" );
 
 	// Calculate the back navigation path
-	if( len( url.path ) ){
+	if ( len( url.path ) ) {
 		backPath = url.path.listToArray( "/\" );
 		backPath.pop();
 		backPath = backPath.toList( "/" );
@@ -88,7 +88,12 @@
 				Below is a listing of the runners matching the "runner*.(cfm|bxm)" pattern.
 			</p>
 
-			<bx:set runners = directoryList( targetPath, false, "query", "runner*.cfm|runner*.bxm" )>
+			<bx:set runners = directoryList(
+	targetPath,
+	false,
+	"query",
+	"runner*.cfm|runner*.bxm"
+)>
 			<bx:if runners.recordCount eq 0>
 				<p class="alert alert-warning">No runners found in this directory</p>
 			<bx:else>
@@ -134,13 +139,9 @@
 
 					<bx:loop query="qResults">
 						<!--- Skip . folder file names and runners and Application.bx, cfc--->
-						<bx:if
-							refind( "^\.", qResults.name )
-							OR
-							( listLast( qresults.name, ".") eq "cfm" OR listLast( qresults.name, ".") eq "bxm" )
-							OR
-							( qResults.name eq "Application.cfc" OR qResults.name eq "Application.bx" )
-						>
+						<bx:if refind( "^\.", qResults.name ) OR
+		( listLast( qresults.name, "." ) eq "cfm" OR listLast( qresults.name, "." ) eq "bxm" ) OR
+	( qResults.name eq "Application.cfc" OR qResults.name eq "Application.bx" )>
 							<bx:continue>
 						</bx:if>
 
@@ -152,7 +153,7 @@
 								&##x271A; #qResults.name#
 							</a>
 							<br />
-						<bx:elseif listLast( qresults.name, ".") eq "cfm" || listLast( qresults.name, ".") eq "bxm">
+						<bx:elseif listLast( qresults.name, "." ) eq "cfm" || listLast( qresults.name, "." ) eq "bxm">
 							<a
 								class="btn btn-primary btn-sm my-1"
 								href="#executePath & "/" & qResults.name#"
@@ -161,11 +162,9 @@
 								#qResults.name#
 							</a>
 							<br />
-						<bx:elseif
-							listLast( qresults.name, ".") eq "cfc" || listLast( qresults.name, ".") eq "bx"
-						>
+						<bx:elseif listLast( qresults.name, "." ) eq "cfc" || listLast( qresults.name, "." ) eq "bx">
 							<a
-								<bx:if listLast( qresults.name, ".") eq "bx">
+								<bx:if listLast( qresults.name, "." ) eq "bx">
 									data-bx="true"
 									class="btn btn-success btn-sm my-1"
 								<bx:else>
