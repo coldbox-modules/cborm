@@ -28,8 +28,8 @@ component extends="tests.resources.BaseTest" {
 	}
 
 	/**
-	 * Record the entity names announced with ORMPostNew from now on in this request, and return the list. One listener is
-	 * registered per test run (request), so the specs do not see each other's events.
+	 * Record the entity names announced with ORMPostNew from now on in this request, and return the list.
+	 * One listener is registered per test run (request), so the specs do not see each other's events.
 	 */
 	private function recordPostNew(){
 		if ( !request.keyExists( "cbormTestPostNewListener" ) ) {
@@ -47,7 +47,8 @@ component extends="tests.resources.BaseTest" {
 	}
 
 	function testServiceNewAutowiresOnce(){
-		var probe = new cborm.models.BaseORMService().new( entityName = "NewProbe", properties = { label : "once" } );
+		var service = new cborm.models.BaseORMService();
+		var probe   = service.new( entityName = "NewProbe", properties = { label : "once" } );
 
 		expect( isObject( probe.getWireBox() ) ).toBeTrue();
 		// bx-orm's postNew event autowires; new() does not autowire a second time
@@ -70,17 +71,18 @@ component extends="tests.resources.BaseTest" {
 
 	function testServiceNewInThreadsSharingTheRequest(){
 		// BOX-194: threads of one request (cbq workers, scheduled tasks, bx:thread) share its request scope
-		var events = recordPostNew();
+		var events           = recordPostNew();
 		request.box194Errors = createObject( "java", "java.util.concurrent.CopyOnWriteArrayList" ).init();
 		request.box194Probes = createObject( "java", "java.util.concurrent.CopyOnWriteArrayList" ).init();
-		var names  = [];
+		var names            = [];
 		for ( var t = 1; t <= 4; t++ ) {
 			names.append( "box194_#t#" );
 			thread name="box194_#t#" {
 				var service = new cborm.models.BaseORMService();
 				for ( var i = 1; i <= 25; i++ ) {
 					try {
-						request.box194Probes.add( service.new( entityName = "NewProbe", properties = { label : "thread" } ) );
+						var probe = service.new( entityName = "NewProbe", properties = { label : "thread" } );
+						request.box194Probes.add( probe );
 					} catch ( any e ) {
 						request.box194Errors.add( e.message );
 					}
@@ -96,7 +98,8 @@ component extends="tests.resources.BaseTest" {
 			expect( probe.getDICount() ).toBe( 1 );
 		}
 		expect( events.filter( ( name ) => name == "NewProbe" ).len() ).toBe( 100 );
-		expect( request.keyArray().filter( ( key ) => key.findNoCase( "cbormEntityNewInProgress" ) ) ).toBeEmpty();
+		var leftovers = request.keyArray().filter( ( key ) => key.findNoCase( "cbormEntityNewInProgress" ) );
+		expect( leftovers ).toBeEmpty();
 	}
 
 	function testPostCommitIsAnnounced(){
