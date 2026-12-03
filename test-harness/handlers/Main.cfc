@@ -1,9 +1,10 @@
-﻿/**
+/**
  * My Event Handler Hint
  */
 component {
 
 	property name="userService"     inject="entityService:User";
+
 	property name="categoryService" inject="entityService:Category";
 
 	// Index
@@ -13,6 +14,7 @@ component {
 
 	// Run on first init
 	any function onAppInit( event, rc, prc ){
+
 	}
 
 	/**

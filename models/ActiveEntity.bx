@@ -35,7 +35,7 @@ class extends="cborm.models.VirtualEntityService" accessors="true" {
 	 *
 	 * @queryCacheRegion The query cache region to use if not we will use one for you
 	 * @useQueryCaching  Enable query caching for this entity or not, defaults to false
-	 * @eventHandling    Enable event handling for new() and save() operations, defaults to true
+	 * @eventHandling    Enable the preSave/postSave and executeQuery interceptions, defaults to true (new() is handled by the ORM postNew event)
 	 * @useTransactions  Enable transactions for all major operations, defaults to true
 	 * @defaultAsQuery   Return query or array of objects on list(), executeQuery() defaults to false
 	 */
@@ -268,8 +268,8 @@ class extends="cborm.models.VirtualEntityService" accessors="true" {
 		string nullEmptyExclude      = "",
 		boolean composeRelationships = true,
 		required string prefix,
-		any target                = this,
-		boolean ignoreTargetLists = false
+		any target                   = this,
+		boolean ignoreTargetLists    = false
 	){
 		return getObjectPopulator().populateFromStructWithPrefix( argumentCollection = arguments );
 	}
@@ -399,28 +399,28 @@ class extends="cborm.models.VirtualEntityService" accessors="true" {
 		string profiles      = ""
 	){
 		// Get validation manager
-		var validationManager = getWireBox().getInstance( "ValidationManager@cbvalidation" )
+		var validationManager = getWireBox().getInstance( "ValidationManager@cbvalidation" );
 		// Get constraints from the entity if they exist, otherwise use the passed in constraints
-		var thisConstraints   = structKeyExists( this, "constraints" ) ? this.constraints : {}
+		var thisConstraints   = structKeyExists( this, "constraints" ) ? this.constraints : {};
 
 		// If constraints are passed in, use them instead of the entity's constraints
 		if ( !isSimpleValue( arguments.constraints ) OR len( arguments.constraints ) ) {
-			thisConstraints = arguments.constraints
+			thisConstraints = arguments.constraints;
 		}
 
 		// validate and save results in private scope (the validationResult property)
 		variables.validationResult = validationManager.validate(
-			target       : this,
-			fields       : arguments.fields,
-			constraints  : thisConstraints,
-			locale       : arguments.locale,
-			excludeFields: arguments.excludeFields,
-			includeFields: arguments.includeFields,
-			profiles     : arguments.profiles
-		)
+			target        = this,
+			fields        = arguments.fields,
+			constraints   = thisConstraints,
+			locale        = arguments.locale,
+			excludeFields = arguments.excludeFields,
+			includeFields = arguments.includeFields,
+			profiles      = arguments.profiles
+		);
 
 		// return it
-		return ( !variables.validationResult.hasErrors() )
+		return ( !variables.validationResult.hasErrors() );
 	}
 
 	/**
@@ -456,8 +456,8 @@ class extends="cborm.models.VirtualEntityService" accessors="true" {
 		string includeFields = "",
 		string profiles      = ""
 	){
-		this.isValid( argumentCollection: arguments )
-		return getValidationResults()
+		this.isValid( argumentCollection = arguments );
+		return getValidationResults();
 	}
 
 	/**
@@ -486,14 +486,14 @@ class extends="cborm.models.VirtualEntityService" accessors="true" {
 		string includeFields = "",
 		string profiles      = ""
 	){
-		if ( !this.isValid( argumentCollection: arguments ) ) {
+		if ( !this.isValid( argumentCollection = arguments ) ) {
 			throw(
 				type         = "ValidationException",
 				message      = "The active entity failed to pass validation",
 				extendedInfo = getValidationResults().getAllErrorsAsJson()
-			)
+			);
 		}
-		return this
+		return this;
 	}
 
 	/**
@@ -513,8 +513,8 @@ class extends="cborm.models.VirtualEntityService" accessors="true" {
 	 * @return Returns itself
 	 */
 	function peek( required target ){
-		arguments.target( this )
-		return this
+		arguments.target( this );
+		return this;
 	}
 
 	/**
@@ -533,11 +533,11 @@ class extends="cborm.models.VirtualEntityService" accessors="true" {
 		failure
 	){
 		if ( !arguments.target ) {
-			arguments.success( this )
+			arguments.success( this );
 		} else if ( !isNull( arguments.failure ) ) {
-			arguments.failure( this )
+			arguments.failure( this );
 		}
-		return this
+		return this;
 	}
 
 	/**
@@ -561,9 +561,9 @@ class extends="cborm.models.VirtualEntityService" accessors="true" {
 				type    = arguments.type,
 				message = arguments.message,
 				detail  = arguments.detail
-			)
+			);
 		}
-		return this
+		return this;
 	}
 
 	/**
@@ -587,9 +587,9 @@ class extends="cborm.models.VirtualEntityService" accessors="true" {
 				type    = arguments.type,
 				message = arguments.message,
 				detail  = arguments.detail
-			)
+			);
 		}
-		return this
+		return this;
 	}
 
 }

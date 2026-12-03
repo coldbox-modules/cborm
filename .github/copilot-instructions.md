@@ -121,7 +121,7 @@ function saveUser(user) transactional="myDatasource" {
 - Database via Docker: `box run-script startdbs` (MySQL with test data)
 
 **Build & Testing**:
-- Format code: `box run-script format` (uses `.cfformat.json`)
+- Format code: `box run-script format` (runs `boxlang format` with `.bxformat.json`)
 - Run tests: Navigate to test harness server `/tests/runner.cfm`
 - Build module: `box run-script build:module`
 

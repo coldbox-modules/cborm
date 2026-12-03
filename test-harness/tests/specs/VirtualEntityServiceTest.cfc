@@ -1,4 +1,4 @@
-﻿component extends="tests.resources.BaseTest" {
+component extends="tests.resources.BaseTest" {
 
 	function beforeTests(){
 		super.beforeTests();
@@ -20,6 +20,7 @@
 		var t = ormservice.init( "User" ).countByLastName( "majano" );
 		assert( 1 eq t, "CountBylastName" );
 	}
+
 	function testFindByDynamically(){
 		// Test simple Equals
 		var t = ormservice.findByLastName( "majano" );
@@ -65,7 +66,6 @@
 		expectException( "orm.query.parameter" );
 		var t = ormservice.findByLastName();
 	}
-
 
 	function testNew(){
 		var user = ormservice.new();
@@ -165,7 +165,6 @@
 		var test = ormservice.findAllWhere( { firstName : "Luis" } );
 		assertEquals( 1, arrayLen( test ) );
 	}
-
 
 	function testGetKey(){
 		var test = ormservice.getKey( entityName = "User" );

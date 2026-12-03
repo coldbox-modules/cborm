@@ -64,13 +64,10 @@ class extends="coldbox.system.remote.ColdboxProxy" {
 	 * @oldData The property values before the update
 	 */
 	public void function preUpdate( any entity, struct oldData = {} ){
-		announce(
-			"ORMPreUpdate",
-			{
-				"entity"  : arguments.entity,
-				"oldData" : arguments.oldData
-			}
-		);
+		announce( "ORMPreUpdate", {
+			"entity"  : arguments.entity,
+			"oldData" : arguments.oldData
+		} );
 	}
 
 	/**
@@ -108,7 +105,11 @@ class extends="coldbox.system.remote.ColdboxProxy" {
 	 * @entityName The entity name
 	 * @action     The write: insert, update or delete
 	 */
-	public void function postCommit( any entity, string entityName = "", string action = "" ){
+	public void function postCommit(
+		any entity,
+		string entityName = "",
+		string action     = ""
+	){
 		announce(
 			"ORMPostCommit",
 			{
@@ -177,20 +178,14 @@ class extends="coldbox.system.remote.ColdboxProxy" {
 	}
 
 	/**
-	 * postNew autowires the entity and announces a coldbox interception: ORMPostNew. It is called by bx-orm's
-	 * entityNew(), entityLoadOrNew() and entityLoadOrSave(), and by the cborm services' new(). While a service's new() is
-	 * running, bx-orm's call is skipped: the service autowires the entity and announces the event itself once it is
-	 * populated.
+	 * postNew autowires the entity and announces a coldbox interception: ORMPostNew. bx-orm calls it from entityNew(),
+	 * entityLoadOrNew() and entityLoadOrSave(), which is also how the cborm services' new() gets its entity, so every new
+	 * entity is autowired and announced here, once, before it is populated.
 	 *
 	 * @entity     The new entity
 	 * @entityName The entity name, looked up when not given
 	 */
 	public void function postNew( any entity, any entityName ){
-		// A cborm service new() is in progress: it autowires and announces ORMPostNew itself
-		if ( ( request.cbormEntityNewInProgress ?: 0 ) > 0 ) {
-			return;
-		}
-
 		var args = { "entity" : arguments.entity, "entityName" : "" };
 
 		// Do we have an incoming name
@@ -237,11 +232,9 @@ class extends="coldbox.system.remote.ColdboxProxy" {
 
 		// Include,Exclude?
 		if (
-			( len( injectorInclude ) AND listFindNoCase( injectorInclude, arguments.entityName ) )
-			OR
-			( len( injectorExclude ) AND NOT listFindNoCase( injectorExclude, arguments.entityName ) )
-			OR
-			( NOT len( injectorInclude ) AND NOT len( injectorExclude ) )
+			( len( injectorInclude ) AND listFindNoCase( injectorInclude, arguments.entityName ) ) OR
+					( len( injectorExclude ) AND NOT listFindNoCase( injectorExclude, arguments.entityName ) ) OR
+				( NOT len( injectorInclude ) AND NOT len( injectorExclude ) )
 		) {
 			// Process DI
 			getWireBox().autowire( target = arguments.entity, targetID = "ORMEntity-#arguments.entityName#" );

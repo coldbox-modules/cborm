@@ -25,6 +25,8 @@ jobs:
   ##########################################################################################
   format:
     name: Code Auto-Formatting
+    # Disabled until BoxLang 1.20 (BL-2840 formatter fixes) is released
+    if: false
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -32,22 +34,25 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Setup BoxLang
+        uses: ortus-boxlang/setup-boxlang@main
+
+      # Same command as the box.json format script
       - name: Auto-format
-        uses: Ortus-Solutions/commandbox-action@v1.0.3
-        with:
-          cmd: run-script format
+        run: boxlang format --config .bxformat.json --source Build.cfc,ModuleConfig.bx,aop,dsl,interceptors,models,test-harness --excludes test-harness/coldbox,test-harness/docbox,test-harness/testbox,test-harness/modules,test-harness/logs
 
       - name: Commit Format Changes
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          commit_message: Apply cfformat changes
+          commit_message: Apply boxlang format changes
 
   ##########################################################################################
   # Release it
   ##########################################################################################
   release:
     uses: ./.github/workflows/release.yml
-    needs: [ tests, format ]
+    # Add format back when its job is enabled again
+    needs: [ tests ]
     secrets: inherit
     permissions:
       checks: write

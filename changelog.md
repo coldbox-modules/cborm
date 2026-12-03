@@ -37,12 +37,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - HQL entity and property names stay case-insensitive: bx-orm 2 resolves them to their declared case, and dynamic finders accept any case, including in `sortBy`.
 - One event handler: `cborm.models.EventHandler`. `BXEventHandler` is a deprecated alias.
-- `ORMPostNew` is announced once per `new()`, after the entity is autowired and populated.
+- `new()` gets its entity from `entityNew()`, so bx-orm's `postNew` event autowires it and announces `ORMPostNew` once, through the cborm `EventHandler` (set `ormSettings.eventHandling` and `eventHandler`), and `new()` then populates it. The entity is autowired once, and `ORMPostNew` fires before population.
 - The `HibernateTransaction` aspect and service transactions ride BoxLang `transaction{}`, and rely on it to roll back (no `request.cbox_aop_transaction` flag).
 - `exists()`, `countWhere()`, `deleteWhere()`, `deleteByID()`, `deleteAll()` and `getAll()` run on bx-orm criteria: properties are validated, and bulk deletes flush pending changes first.
 - `save()`, `delete()` and `saveAll()` flush every datasource their entities belong to.
 - `UniqueValidator` uses an EXISTS query and supports composite ids.
 - The dynamic finders' property-name cache and its named lock are gone: names come from bx-orm's metadata, and a compiled finder bx-orm rejects after `ormReload()` is compiled again.
+- Code is formatted with the BoxLang formatter (`boxlang format`, BoxLang 1.20+) using `.bxformat.json`, converted from the previous cfformat rules. The `format` and `format:check` scripts and CI cover all module sources and the test harness. `commandbox-cfformat` and the `format:watch` script are removed.
 
 ### Fixed
 
@@ -58,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `executeQuery()` passed `ignorecase` to `ormExecuteQuery()`.
 - `ActiveEntity.getValidationResult()` was always null, and `isValid( includeFields )` ignored `includeFields`.
 - A `new()` nested in an entity's `postNew()` announced `ORMPostNew` twice.
+- [BOX-194](https://ortussolutions.atlassian.net/browse/BOX-194) `new()` kept an "in progress" counter in the request scope, shared by every thread of the request (cbq workers, scheduled tasks, `bx:thread`). Parallel `new()` calls failed with `The key [cbormEntityNewInProgress] was not located`, plain `entityNew()` calls in other threads were not autowired, and a counter left behind could stop autowiring for the rest of the request. The counter is gone: every new entity is autowired and announced by bx-orm's `postNew` event.
 
 ## [5.1.0] - 2026-09-08
 

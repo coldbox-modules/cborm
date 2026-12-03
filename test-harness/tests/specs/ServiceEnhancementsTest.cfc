@@ -39,9 +39,7 @@ component extends="tests.resources.BaseTest" {
 	}
 
 	function testFindAllAndFindAllWhereAsStream(){
-		expect( ormService.findAll( query = "from Category", asStream = true ).count() ).toBe(
-			ormService.count( "Category" )
-		);
+		expect( ormService.findAll( query = "from Category", asStream = true ).count() ).toBe( ormService.count( "Category" ) );
 		expect(
 			ormService
 				.findAllWhere(
@@ -50,7 +48,9 @@ component extends="tests.resources.BaseTest" {
 					asStream   = true
 				)
 				.count()
-		).toBe( ormService.countWhere( entityName = "Category", category = "Training" ) );
+		).toBe(
+			ormService.countWhere( entityName = "Category", category = "Training" )
+		);
 	}
 
 	function testGetAllAsStream(){
@@ -71,9 +71,7 @@ component extends="tests.resources.BaseTest" {
 	}
 
 	function testDynamicFindersAsStream(){
-		expect( ormService.findAllByCategoryLike( "Category", "%", { asStream : true } ).count() ).toBe(
-			ormService.count( "Category" )
-		);
+		expect( ormService.findAllByCategoryLike( "Category", "%", { asStream : true } ).count() ).toBe( ormService.count( "Category" ) );
 		expect( ormService.findByCatid( "Category", testCatID, { asStream : true } ).count() ).toBe( 1 );
 	}
 
@@ -227,9 +225,7 @@ component extends="tests.resources.BaseTest" {
 			ormClearSession();
 			expect( ormService.get( "Category", testCatID ).getDescription() ).toBe( "updated" );
 		} );
-		expect( () => ormService.updateWhere( "Category", {}, { description : "x" } ) ).toThrow(
-			"BaseORMService.NoWhereArgumentsFound"
-		);
+		expect( () => ormService.updateWhere( "Category", {}, { description : "x" } ) ).toThrow( "BaseORMService.NoWhereArgumentsFound" );
 	}
 
 	/********************************* Fixes *********************************/

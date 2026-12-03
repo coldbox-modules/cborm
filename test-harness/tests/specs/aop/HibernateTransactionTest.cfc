@@ -6,9 +6,7 @@ component extends="tests.resources.BaseTest" {
 
 		// mocks
 		variables.mockMapping = getMockBox().createEmptyMock( "coldbox.system.ioc.config.Mapping" );
-		variables.mockLogger  = createEmptyMock( "coldbox.system.logging.Logger" )
-			.$( "canDebug", false )
-			.$( "error" );
+		variables.mockLogger  = createEmptyMock( "coldbox.system.logging.Logger" ).$( "canDebug", false ).$( "error" );
 		variables.hTransaction.setLog( mockLogger );
 	}
 

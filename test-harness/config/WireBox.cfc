@@ -1,4 +1,4 @@
-﻿component extends="coldbox.system.ioc.config.Binder" {
+component extends="coldbox.system.ioc.config.Binder" {
 
 	/**
 	 * Configure WireBox, that's it!
@@ -10,16 +10,16 @@
 			// By default it registeres itself on application scope
 			scopeRegistration : {
 				enabled : true,
-				scope   : "application", // server, cluster, session, application
-				key     : "wireBox"
+				scope : "application", // server, cluster, session, application
+				key : "wireBox"
 			},
 			// DSL Namespace registrations
 			customDSL : {
-				 // namespace = "mapping name"
+				// namespace = "mapping name"
 			},
 			// Custom Storage Scopes
 			customScopes : {
-				 // annotationName = "mapping name"
+				// annotationName = "mapping name"
 			},
 			// Package scan locations
 			scanLocations  : [],
@@ -29,7 +29,7 @@
 			parentInjector : "",
 			// Register all event listeners here, they are created in the specified order
 			listeners      : [
-				 // { class="", name="", properties={} }
+				// { class="", name="", properties={} }
 			]
 		};
 

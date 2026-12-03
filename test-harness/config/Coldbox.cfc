@@ -1,4 +1,4 @@
-﻿component {
+component {
 
 	// Configure ColdBox Application
 	function configure(){
@@ -67,10 +67,7 @@
 			appenders : {
 				files : {
 					class      : "coldbox.system.logging.appenders.RollingFileAppender",
-					properties : {
-						filename : "tester",
-						filePath : "/#appMapping#/logs"
-					}
+					properties : { filename : "tester", filePath : "/#appMapping#/logs" }
 				},
 				console : { class : "coldbox.system.logging.appenders.ConsoleAppender" }
 			},
@@ -88,11 +85,7 @@
 					// maxRows : 25,
 					// maxRowsLimit : 250
 				},
-				injection : {
-					enabled : true,
-					include : "",
-					exclude : ""
-				}
+				injection : { enabled : true, include : "", exclude : "" }
 			},
 			mementifier : { ormAutoIncludes : true }
 		};
@@ -102,12 +95,10 @@
 	 * Load the Module you are testing
 	 */
 	function afterAspectsLoad( event, interceptData, rc, prc ){
-		controller
-			.getModuleService()
-			.registerAndActivateModule(
-				moduleName     = request.MODULE_PATH,
-				invocationPath = "moduleroot"
-			)
+		controller.getModuleService().registerAndActivateModule(
+			moduleName     = request.MODULE_PATH,
+			invocationPath = "moduleroot"
+		);
 	}
 
 }

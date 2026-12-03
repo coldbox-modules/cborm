@@ -94,13 +94,13 @@ class extends="coldbox.system.RestHandler" {
 	 */
 	function index( event, rc, prc, criteria, struct results ){
 		// Memento params
-		param rc.includes       = "";
-		param rc.excludes       = "";
+		param rc.includes = "";
+		param rc.excludes = "";
 		param rc.ignoreDefaults = false;
 
 		// Query params
 		param rc.sortOrder = variables.sortOrder;
-		param rc.page      = 1;
+		param rc.page = 1;
 
 		// If we do NOT have a criteria or we have results, create a vanilla one to use
 		if ( isNull( arguments.criteria ) && isNull( arguments.results ) ) {
@@ -151,13 +151,11 @@ class extends="coldbox.system.RestHandler" {
 
 		// Marshall out with Pagination information
 		prc.response
-			.setPagination(
-				argumentCollection = paginationFor(
-					totalRecords = prc.recordCount,
-					page         = rc.page,
-					maxRows      = getMaxRows()
-				)
-			)
+			.setPagination( argumentCollection = paginationFor(
+				totalRecords = prc.recordCount,
+				page         = rc.page,
+				maxRows      = getMaxRows()
+			) )
 			.setData(
 				// Use arrayMap just in case we get a java Array
 				arrayMap( prc.records, ( item ) => toMemento( item, rc ) )
@@ -201,9 +199,9 @@ class extends="coldbox.system.RestHandler" {
 		struct validate   = {},
 		string saveMethod = variables.saveMethod
 	){
-		param rc.includes                             = "";
-		param rc.excludes                             = "";
-		param rc.ignoreDefaults                       = false;
+		param rc.includes = "";
+		param rc.excludes = "";
+		param rc.ignoreDefaults = false;
 		param arguments.populate.composeRelationships = true;
 
 		// Population arguments
@@ -266,10 +264,10 @@ class extends="coldbox.system.RestHandler" {
 	 * @param -id {
 	 */
 	function show( event, rc, prc ){
-		param rc.includes       = "";
-		param rc.excludes       = "";
+		param rc.includes = "";
+		param rc.excludes = "";
 		param rc.ignoreDefaults = false;
-		param rc.id             = 0;
+		param rc.id = 0;
 
 		// announce it
 		announce( "#variables.settings.resources.eventPrefix#pre#variables.entity#Show", {} );
@@ -326,10 +324,10 @@ class extends="coldbox.system.RestHandler" {
 		struct validate   = {},
 		string saveMethod = variables.saveMethod
 	){
-		param rc.includes                             = "";
-		param rc.excludes                             = "";
-		param rc.ignoreDefaults                       = false;
-		param rc.id                                   = 0;
+		param rc.includes = "";
+		param rc.excludes = "";
+		param rc.ignoreDefaults = false;
+		param rc.id = 0;
 		param arguments.populate.composeRelationships = true;
 
 		// Population arguments
@@ -487,15 +485,32 @@ class extends="coldbox.system.RestHandler" {
 	 * or passed in through RC
 	 */
 	private function getMaxRows( event = getRequestContext() ){
-		var maxRows = event.getValue( "maxRows", variables.settings.resources.maxRows );
+		var maxRows = event.getValue( "maxRows", variables
+			.settings
+			.resources
+			.maxRows );
 		// if limit = 0, then don't block
-		if ( variables.settings.resources.maxRowsLimit == 0 ) {
+		if (
+			variables
+					.settings
+					.resources
+					.maxRowsLimit ==
+				0
+		) {
 			return maxRows;
 		}
 		// Else use limiter
 		return (
-			maxRows > variables.settings.resources.maxRowsLimit ? variables.settings.resources.maxRowsLimit
-			 : maxRows
+			maxRows >
+					variables
+						.settings
+						.resources
+						.maxRowsLimit
+				? variables
+					.settings
+					.resources
+					.maxRowsLimit
+				: maxRows
 		);
 	}
 
