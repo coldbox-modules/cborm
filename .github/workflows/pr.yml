@@ -1,14 +1,15 @@
 name: Pull Requests
 
+# pull_request only: a push trigger as well ran every PR update twice
 on:
-  push:
-    branches-ignore:
-      - "main"
-      - "master"
-      - "development"
   pull_request:
     branches:
       - development
+
+# One run per PR: a new push cancels the run in progress
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   tests:
