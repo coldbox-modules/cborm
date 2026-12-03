@@ -59,17 +59,15 @@ Please make sure your code runs on the following Engines:
 
 ## Coding Styles & Formatting
 
-Make sure all code is formatted
+Make sure all code is formatted. cborm uses the BoxLang formatter (`boxlang format`, BoxLang 1.20+) with the rules in `.bxformat.json`.
 
 ```bash
 # Format everything
 box run-script format
 
-# Start a watcher, type away, save and auto-format for you
-box run-script format: watch
+# Check formatting without changing files (what CI runs)
+box run-script format:check
 ```
-
-We recommend that anytime you hack on the core you start the formatter watcher (`box run-script format:watch`). This will monitor your changes and auto-format your code for you.
 
 You can also see the Ortus Coding Standards you must follow here: https://github.com/Ortus-Solutions/coding-standards.
 

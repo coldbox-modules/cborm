@@ -21,7 +21,7 @@ class accessors="true" singleton {
 	/************************************** STATIC VARIABLES *********************************************/
 
 	// STATIC DYNAMIC FINDER VARIABLES
-	variables.ALL_CONDITIONALS       = "LessThanEquals,LessThan,GreaterThanEquals,GreaterThan,Like,NotEqual,isNull,isNotNull,NotBetween,Between,NotInList,inList";
+	variables.ALL_CONDITIONALS = "LessThanEquals,LessThan,GreaterThanEquals,GreaterThan,Like,NotEqual,isNull,isNotNull,NotBetween,Between,NotInList,inList";
 	variables.ALL_CONDITIONALS_REGEX = replace( variables.ALL_CONDITIONALS, ",", "|", "all" );
 	variables.CONDITIONALS_SQL_MAP   = {
 		"LessThanEquals"    : "<=",
@@ -37,9 +37,9 @@ class accessors="true" singleton {
 		"NotInList"         : "not in",
 		"InList"            : "in"
 	};
-	variables.OPTIONS_KEYS       = "ignoreCase,maxResults,offset,cacheable,cacheName,timeout,datasource,sortBy,asStream,autoCast,readOnly,uniqueFirst,fetchSize";
+	variables.OPTIONS_KEYS = "ignoreCase,maxResults,offset,cacheable,cacheName,timeout,datasource,sortBy,asStream,autoCast,readOnly,uniqueFirst,fetchSize";
 	// The options that shape the call itself and are not passed to ormExecuteQuery()
-	variables.CALL_OPTIONS_KEYS  = "sortBy,asStream,autoCast,ignoreCase";
+	variables.CALL_OPTIONS_KEYS = "sortBy,asStream,autoCast,ignoreCase";
 
 	/**
 	 * Constructor
@@ -205,12 +205,7 @@ class accessors="true" singleton {
 		}
 
 		try {
-			var results = ormExecuteQuery(
-				hql,
-				params,
-				arguments.unique,
-				queryOptions
-			);
+			var results = ormExecuteQuery( hql, params, arguments.unique, queryOptions );
 		} catch ( "orm.query.nonUnique" e ) {
 			throw(
 				message = e.message,
@@ -337,7 +332,11 @@ class accessors="true" singleton {
 		}
 
 		// end compile grammars
-		return compileHQL( HQLExpressions, arguments.isCounting, arguments.entityName );
+		return compileHQL(
+			HQLExpressions,
+			arguments.isCounting,
+			arguments.entityName
+		);
 	}
 
 	/**
@@ -371,11 +370,13 @@ class accessors="true" singleton {
 			}
 			switch ( trim( thisExpression.conditional ) ) {
 				case "isNull":
+
 				case "isNotNull": {
 					where = "#where# #thisExpression.property# #thisExpression.sql#";
 					break;
 				}
 				case "between":
+
 				case "notBetween": {
 					var t1 = paramIndex++;
 					var t2 = paramIndex++;
@@ -383,6 +384,7 @@ class accessors="true" singleton {
 					break;
 				}
 				case "inList":
+
 				case "notInList": {
 					listParams.append( "param#paramIndex#" );
 					where = "#where# #thisExpression.property# #thisExpression.sql# (:param#paramIndex++#)";
@@ -395,10 +397,7 @@ class accessors="true" singleton {
 			}
 		}
 
-		return {
-			hql        : hql & " where #where#",
-			listParams : listParams
-		};
+		return { hql : hql & " where #where#", listParams : listParams };
 	}
 
 	/**
@@ -428,10 +427,11 @@ class accessors="true" singleton {
 	private boolean function isOptionsStruct( required target ){
 		if ( isStruct( arguments.target ) ) {
 			return structKeyArray( target )
-				.filter( function( item ){
-					return listFindNoCase( variables.OPTIONS_KEYS, item ) > 0;
-				} )
-				.len() > 0;
+					.filter( function( item ){
+						return listFindNoCase( variables.OPTIONS_KEYS, item ) > 0;
+					} )
+					.len() >
+				0;
 		}
 		return false;
 	}

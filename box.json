@@ -31,7 +31,6 @@
     },
     "devDependencies":{
         "commandbox-boxlang":"*",
-        "commandbox-cfformat":"*",
         "commandbox-docbox":"*"
     },
     "ignore":[
@@ -45,9 +44,8 @@
     "scripts":{
         "build:module":"task run taskfile=Build.cfc :projectName=`package show slug` :version=`package show version`",
         "build:docs":"task run taskfile=Build.cfc target=docs :projectName=`package show slug` :version=`package show version`",
-        "format":"cfformat run test-harness/tests/ --overwrite",
-        "format:watch":"cfformat watch test-harness/tests/ ./.cfformat.json",
-        "format:check":"cfformat check test-harness/tests/ ./.cfformat.json",
+        "format":"!boxlang format --config .bxformat.json --source Build.cfc,ModuleConfig.bx,aop,dsl,interceptors,models,test-harness --excludes test-harness/coldbox,test-harness/docbox,test-harness/testbox,test-harness/modules,test-harness/logs",
+        "format:check":"!boxlang format --config .bxformat.json --source Build.cfc,ModuleConfig.bx,aop,dsl,interceptors,models,test-harness --excludes test-harness/coldbox,test-harness/docbox,test-harness/testbox,test-harness/modules,test-harness/logs --check",
         "install:dependencies":"install --force && cd test-harness && install --force",
         "startdbs":"!docker-compose -f docker-compose.yml up",
         "start:boxlang":"server start serverConfigFile=server-boxlang-cfml@1.json",

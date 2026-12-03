@@ -18,11 +18,16 @@ jobs:
   # Format PR
   format_check:
     name: Checks Source Code Formatting
+    # Disabled until BoxLang 1.20 (BL-2840 formatter fixes) is released
+    if: false
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
 
-      - uses: Ortus-Solutions/commandbox-action@v1.0.3
-        with:
-          cmd: run-script format:check
+      - name: Setup BoxLang
+        uses: ortus-boxlang/setup-boxlang@main
+
+      # Same command as the box.json format:check script
+      - name: Check formatting
+        run: boxlang format --config .bxformat.json --source Build.cfc,ModuleConfig.bx,aop,dsl,interceptors,models,test-harness --excludes test-harness/coldbox,test-harness/docbox,test-harness/testbox,test-harness/modules,test-harness/logs --check

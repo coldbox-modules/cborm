@@ -300,7 +300,11 @@ class accessors="true" {
 		boolean asStream   = false,
 		struct options     = {}
 	){
-		var loadOptions = pagingOptions( arguments.offset, arguments.max, arguments.timeout );
+		var loadOptions = pagingOptions(
+			arguments.offset,
+			arguments.max,
+			arguments.timeout
+		);
 
 		// Sort Order Case
 		if ( len( trim( arguments.sortOrder ) ) ) {
@@ -355,7 +359,11 @@ class accessors="true" {
 		boolean asStream   = false,
 		struct options     = {}
 	){
-		var queryOptions = pagingOptions( arguments.offset, arguments.max, arguments.timeout );
+		var queryOptions = pagingOptions(
+			arguments.offset,
+			arguments.max,
+			arguments.timeout
+		);
 
 		if ( len( arguments.datasource ) ) {
 			queryOptions.datasource = arguments.datasource;
@@ -467,15 +475,21 @@ class accessors="true" {
 		// check if id exists so entityLoad does not throw error
 		if ( !isSimpleValue( arguments.id ) || len( arguments.id ) ) {
 			var oEntity = arguments.options.isEmpty()
-			 ? entityLoadByPK( arguments.entityName, arguments.id )
-			 : entityLoadByPK( arguments.entityName, arguments.id, arguments.options );
+				? entityLoadByPK( arguments.entityName, arguments.id )
+				: entityLoadByPK(
+					arguments.entityName,
+					arguments.id,
+					arguments.options
+				);
 			if ( !isNull( oEntity ) ) {
 				return oEntity;
 			}
 		}
 
 		// Convenience new entity when the id is 0 or empty
-		if ( arguments.returnNew && isSimpleValue( arguments.id ) && ( arguments.id == 0 || !len( arguments.id ) ) ) {
+		if (
+			arguments.returnNew && isSimpleValue( arguments.id ) && ( arguments.id == 0 || !len( arguments.id ) )
+		) {
 			return this.new( entityName = arguments.entityName );
 		}
 		return null;
@@ -508,7 +522,10 @@ class accessors="true" {
 		if ( !isNull( arguments.properties ) ) {
 			var hql     = "SELECT new map( #arguments.properties# ) FROM #arguments.entityName#";
 			var params  = {};
-			var options = { "readOnly" : arguments.readOnly, "asStream" : arguments.asStream };
+			var options = {
+				"readOnly" : arguments.readOnly,
+				"asStream" : arguments.asStream
+			};
 			if ( !isNull( arguments.id ) ) {
 				hql &= " WHERE #singleIdProperty( arguments.entityName, "getAll( properties )" )# in (:idlist)";
 				params[ "idlist" ] = { value : idArray( arguments.id ), list : true };
@@ -633,8 +650,8 @@ class accessors="true" {
 		numeric timeout    = 0,
 		boolean ignoreCase = false,
 		string datasource,
-		boolean asStream = false,
-		struct options   = {}
+		boolean asStream   = false,
+		struct options     = {}
 	){
 		arguments.asQuery = false;
 		return executeQuery( argumentCollection = arguments );
@@ -662,7 +679,11 @@ class accessors="true" {
 			loadOptions.cacheable = true;
 		}
 		loadOptions.append( arguments.options, true );
-		return entityLoad( arguments.entityName, arguments.criteria, loadOptions );
+		return entityLoad(
+			arguments.entityName,
+			arguments.criteria,
+			loadOptions
+		);
 	}
 
 	/**
@@ -749,10 +770,7 @@ class accessors="true" {
 			return entity;
 		}
 		return save(
-			entity = this.new(
-				entityName = arguments.entityName,
-				properties = structCopy( arguments.criteria ).append( arguments.properties, true )
-			),
+			entity        = this.new( entityName = arguments.entityName, properties = structCopy( arguments.criteria ).append( arguments.properties, true ) ),
 			flush         = arguments.flush,
 			transactional = arguments.transactional
 		);
@@ -780,7 +798,7 @@ class accessors="true" {
 		boolean asStream   = false,
 		struct options     = {}
 	){
-		var loadOptions = pagingOptions( 0, 0, arguments.timeout );
+		var loadOptions        = pagingOptions( 0, 0, arguments.timeout );
 		loadOptions.ignorecase = arguments.ignoreCase;
 		if ( arguments.asStream ) {
 			loadOptions.asStream = true;
@@ -822,7 +840,11 @@ class accessors="true" {
 		string mode    = "write",
 		struct options = {}
 	){
-		entityLock( arguments.entity, arguments.mode, arguments.options );
+		entityLock(
+			arguments.entity,
+			arguments.mode,
+			arguments.options
+		);
 		return arguments.entity;
 	}
 
@@ -991,7 +1013,7 @@ class accessors="true" {
 		string nullEmptyExclude      = "",
 		boolean composeRelationships = true,
 		required string prefix,
-		boolean ignoreTargetLists = false
+		boolean ignoreTargetLists    = false
 	){
 		return getObjectPopulator().populateFromStructWithPrefix( argumentCollection = arguments );
 	}
@@ -1247,9 +1269,7 @@ class accessors="true" {
 	 */
 	function getEntityMetadata( required entity ){
 		var entityName = isObject( arguments.entity ) ? entityGetName( arguments.entity ) : arguments.entity;
-		return ormGetSessionFactory( entityGetDatasource( entityName ) )
-			.getMappingMetamodel()
-			.getEntityDescriptor( entityName );
+		return ormGetSessionFactory( entityGetDatasource( entityName ) ).getMappingMetamodel().getEntityDescriptor( entityName );
 	}
 
 	/**
@@ -1344,7 +1364,11 @@ class accessors="true" {
 		return $transactioned(
 			function( entityName, id, flush ){
 				// A bulk delete: pending changes are flushed first; composite ids are matched on every key property
-				var count = whereIds( entityCriteria( arguments.entityName ), arguments.entityName, arguments.id ).deleteAll();
+				var count = whereIds(
+					entityCriteria( arguments.entityName ),
+					arguments.entityName,
+					arguments.id
+				).deleteAll();
 
 				// Auto Flush
 				if ( arguments.flush ) {
@@ -1773,7 +1797,9 @@ class accessors="true" {
 	 * @datasource The datasource to use
 	 */
 	struct function getSessionStatistics( string datasource = getDatasource() ){
-		return len( arguments.datasource ) ? ormGetSessionStatistics( arguments.datasource ) : ormGetSessionStatistics();
+		return len( arguments.datasource )
+			? ormGetSessionStatistics( arguments.datasource )
+			: ormGetSessionStatistics();
 	}
 
 	/**
@@ -1891,7 +1917,9 @@ class accessors="true" {
 		if ( arguments.useQueryCaching ) {
 			criteria.cache(
 				true,
-				len( trim( arguments.queryCacheRegion ) ) ? arguments.queryCacheRegion : "criterias.#arguments.entityName#"
+				len( trim( arguments.queryCacheRegion ) )
+					? arguments.queryCacheRegion
+					: "criterias.#arguments.entityName#"
 			);
 		}
 

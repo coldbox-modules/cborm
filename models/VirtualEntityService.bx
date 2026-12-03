@@ -483,7 +483,6 @@ class extends="cborm.models.BaseORMService" accessors="true" {
 		return super.getTableName( this.getEntityName() );
 	}
 
-
 	/**
 	 * Get a brand new criteria builder object
 	 *

@@ -10,6 +10,7 @@ class extends="coldbox.system.Interceptor" {
 	 * Configuration method for interceptor
 	 */
 	function configure(){
+
 	}
 
 	/**

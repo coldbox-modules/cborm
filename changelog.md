@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `save()`, `delete()` and `saveAll()` flush every datasource their entities belong to.
 - `UniqueValidator` uses an EXISTS query and supports composite ids.
 - The dynamic finders' property-name cache and its named lock are gone: names come from bx-orm's metadata, and a compiled finder bx-orm rejects after `ormReload()` is compiled again.
+- Code is formatted with the BoxLang formatter (`boxlang format`, BoxLang 1.20+) using `.bxformat.json`, converted from the previous cfformat rules. The `format` and `format:check` scripts and CI cover all module sources and the test harness. `commandbox-cfformat` and the `format:watch` script are removed.
 
 ### Fixed
 

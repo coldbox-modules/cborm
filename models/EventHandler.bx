@@ -64,13 +64,10 @@ class extends="coldbox.system.remote.ColdboxProxy" {
 	 * @oldData The property values before the update
 	 */
 	public void function preUpdate( any entity, struct oldData = {} ){
-		announce(
-			"ORMPreUpdate",
-			{
-				"entity"  : arguments.entity,
-				"oldData" : arguments.oldData
-			}
-		);
+		announce( "ORMPreUpdate", {
+			"entity"  : arguments.entity,
+			"oldData" : arguments.oldData
+		} );
 	}
 
 	/**
@@ -108,7 +105,11 @@ class extends="coldbox.system.remote.ColdboxProxy" {
 	 * @entityName The entity name
 	 * @action     The write: insert, update or delete
 	 */
-	public void function postCommit( any entity, string entityName = "", string action = "" ){
+	public void function postCommit(
+		any entity,
+		string entityName = "",
+		string action     = ""
+	){
 		announce(
 			"ORMPostCommit",
 			{
@@ -231,11 +232,9 @@ class extends="coldbox.system.remote.ColdboxProxy" {
 
 		// Include,Exclude?
 		if (
-			( len( injectorInclude ) AND listFindNoCase( injectorInclude, arguments.entityName ) )
-			OR
-			( len( injectorExclude ) AND NOT listFindNoCase( injectorExclude, arguments.entityName ) )
-			OR
-			( NOT len( injectorInclude ) AND NOT len( injectorExclude ) )
+			( len( injectorInclude ) AND listFindNoCase( injectorInclude, arguments.entityName ) ) OR
+					( len( injectorExclude ) AND NOT listFindNoCase( injectorExclude, arguments.entityName ) ) OR
+				( NOT len( injectorInclude ) AND NOT len( injectorExclude ) )
 		) {
 			// Process DI
 			getWireBox().autowire( target = arguments.entity, targetID = "ORMEntity-#arguments.entityName#" );

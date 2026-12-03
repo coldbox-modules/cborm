@@ -85,7 +85,11 @@ class implements="coldbox.system.aop.MethodInterceptor" accessors="true" {
 	 * @methodMD The method metadata
 	 */
 	private string function getTransactionalDatasource( required struct methodMD ){
-		var value = arguments.methodMD.annotations.transactional ?: ( arguments.methodMD.transactional ?: "" );
+		var value = arguments
+				.methodMD
+				.annotations
+				.transactional ?:
+			( arguments.methodMD.transactional ?: "" );
 		return isSimpleValue( value ) ? trim( value ) : "";
 	}
 

@@ -22,7 +22,7 @@ Please delete options that are not relevant.
 
 ## Checklist
 
-- [ ] My code follows the style guidelines of this project [cfformat](../.cfformat.json)
+- [ ] My code follows the style guidelines of this project ([`.bxformat.json`](../.bxformat.json), `box run-script format`)
 - [ ] I have commented my code, particularly in hard-to-understand areas
 - [ ] I have made corresponding changes to the documentation
 - [ ] I have added tests that prove my fix is effective or that my feature works

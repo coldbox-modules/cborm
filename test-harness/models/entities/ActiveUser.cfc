@@ -1,8 +1,8 @@
-﻿component
+component
 	persistent="true"
 	entityname="ActiveUser"
-	table     ="users"
-	extends   ="cborm.models.ActiveEntity"
+	table="users"
+	extends="cborm.models.ActiveEntity"
 {
 
 	property
@@ -10,20 +10,25 @@
 		column   ="user_id"
 		fieldType="id"
 		generator="uuid";
+
 	/**
 	 * @display First Name
 	 * @message Please provide firstname
 	 * @NotEmpty
 	 */
 	property name="firstName";
+
 	/**
 	 * @display Last Name
 	 * @message Please provide lastname
 	 * @NotEmpty
 	 */
 	property name="lastName";
+
 	property name="userName";
+
 	property name="password";
+
 	property name="lastLogin" ormtype="date";
 
 	// M20 -> Role

@@ -6,4 +6,5 @@
  * `ormSettings.eventHandler = "cborm.models.BXEventHandler"` settings working.
  */
 class extends="cborm.models.EventHandler" {
+
 }

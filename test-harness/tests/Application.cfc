@@ -1,4 +1,4 @@
-﻿component {
+component {
 
 	// UPDATE THE NAME OF THE MODULE IN TESTING BELOW
 	request.MODULE_NAME = "cborm";
@@ -42,18 +42,18 @@
 		eventhandling         : true,
 		skipcfcWithError      : false,
 		saveMapping           : false
-	}
+	};
 	// BoxLang ORM (bx-orm) settings
-	this.ormSettings.entityPaths       = [ "/root/models" ]
-	this.ormSettings.ignoreParseErrors = false
-	this.ormSettings.eventHandler      = "cborm.models.EventHandler"
+	this.ormSettings.entityPaths       = [ "/root/models" ];
+	this.ormSettings.ignoreParseErrors = false;
+	this.ormSettings.eventHandler      = "cborm.models.EventHandler";
 
 	// request start
 	public boolean function onRequestStart( String targetPage ){
 		// Set a high timeout for long running tests
-		setting requestTimeout   ="9999";
+		setting requestTimeout="9999";
 		// New ColdBox Virtual Application Starter
-		request.coldBoxVirtualApp= new coldbox.system.testing.VirtualApp( appMapping = "/root" );
+		request.coldBoxVirtualApp = new coldbox.system.testing.VirtualApp( appMapping = "/root" );
 
 		// ORM Reload for fresh results
 		if ( structKeyExists( url, "fwreinit" ) ) {

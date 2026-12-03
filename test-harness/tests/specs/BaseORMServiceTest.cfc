@@ -1,4 +1,4 @@
-﻿component extends="tests.resources.BaseTest" {
+component extends="tests.resources.BaseTest" {
 
 	function beforeTests(){
 		super.beforeTests();
@@ -12,10 +12,10 @@
 	function setup(){
 		super.setup();
 
-		variables.ormservice = createMock( "cborm.models.BaseORMService" )
+		variables.ormservice = createMock( "cborm.models.BaseORMService" );
 
-		variables.mockEH = createMock( "cborm.models.EventHandler" )
-		variables.mockEH.$( "announceInterception", true ).$( "announce", true )
+		variables.mockEH = createMock( "cborm.models.EventHandler" );
+		variables.mockEH.$( "announceInterception", true ).$( "announce", true );
 
 		// Mocks
 		variables.ormservice.init();
@@ -151,7 +151,7 @@
 
 	function testSessionContains(){
 		expect( ormservice.sessionContains( entityNew( "User" ) ) ).toBeFalse();
-		var  test = entityLoad( "User", { firstName : "Luis" }, true );
+		var test = entityLoad( "User", { firstName : "Luis" }, true );
 		expect( ormservice.sessionContains( test ) ).toBeTrue();
 
 		ormservice.evict( test );
@@ -574,9 +574,7 @@
 		} catch ( any e ) {
 			rethrow;
 		} finally {
-			queryExecute(
-				"update categories set description = '#originalDescription#' where category_id = '#id#'"
-			);
+			queryExecute( "update categories set description = '#originalDescription#' where category_id = '#id#'" );
 		}
 	}
 
@@ -702,7 +700,6 @@
 		var test = ormservice.findAllWhere( "User", { firstName : "Luis", lastName : "Majano" } );
 		assertEquals( 1, arrayLen( test ) );
 	}
-
 
 	function testGetKey(){
 		var test = ormservice.getKey( "Category" );

@@ -12,7 +12,7 @@ component {
 		variables.cwd          = getCWD().reReplace( "\.$", "" );
 		variables.artifactsDir = cwd & "/.artifacts";
 		variables.buildDir     = cwd & "/.tmp";
-		variables.apidDocsDir = variables.buildDir & "/apidocs";
+		variables.apidDocsDir  = variables.buildDir & "/apidocs";
 		variables.apiDocsURL   = "http://localhost:60299/apidocs/";
 		variables.testRunner   = "http://localhost:60299/tests/runner.cfm";
 
@@ -43,10 +43,7 @@ component {
 		} );
 
 		// Create Mappings
-		fileSystemUtil.createMapping(
-			"coldbox",
-			variables.cwd & "test-harness/coldbox"
-		);
+		fileSystemUtil.createMapping( "coldbox", variables.cwd & "test-harness/coldbox" );
 
 		return this;
 	}
@@ -94,10 +91,10 @@ component {
 
 		command( "testbox run" )
 			.params(
-				runner     = variables.testRunner,
-				verbose    = true,
-				outputFile = "#variables.cwd#/test-harness/results/test-results",
-				outputFormats="json,antjunit"
+				runner        = variables.testRunner,
+				verbose       = true,
+				outputFile    = "#variables.cwd#/test-harness/results/test-results",
+				outputFormats = "json,antjunit"
 			)
 			.run();
 
@@ -124,27 +121,18 @@ component {
 		// Build Notice ID
 		print
 			.line()
-			.boldMagentaLine(
-				"Building #arguments.projectName# v#arguments.version#+#arguments.buildID# from #cwd# using the #arguments.branch# branch."
-			)
+			.boldMagentaLine( "Building #arguments.projectName# v#arguments.version#+#arguments.buildID# from #cwd# using the #arguments.branch# branch." )
 			.toConsole();
 
 		ensureExportDir( argumentCollection = arguments );
 
 		// Project Build Dir
 		variables.projectBuildDir = variables.buildDir & "/#projectName#";
-		directoryCreate(
-			variables.projectBuildDir,
-			true,
-			true
-		);
+		directoryCreate( variables.projectBuildDir, true, true );
 
 		// Copy source
 		print.blueLine( "Copying source to build folder..." ).toConsole();
-		copy(
-			variables.cwd,
-			variables.projectBuildDir
-		);
+		copy( variables.cwd, variables.projectBuildDir );
 
 		// Create build ID
 		fileWrite(
@@ -184,10 +172,7 @@ component {
 		);
 
 		// Copy box.json for convenience
-		fileCopy(
-			"#variables.projectBuildDir#/box.json",
-			variables.exportsDir
-		);
+		fileCopy( "#variables.projectBuildDir#/box.json", variables.exportsDir );
 	}
 
 	/**
@@ -207,8 +192,8 @@ component {
 
 		command( "docbox generate" )
 			.params(
-				"source"                = "models",
-				"mapping"               = "models",
+				source                  = "models",
+				mapping                 = "models",
 				"strategy-projectTitle" = "#arguments.projectName# v#arguments.version#",
 				"strategy-outputDir"    = arguments.outputDir
 			)
@@ -296,15 +281,13 @@ component {
 	/**
 	 * Ensure the export directory exists at artifacts/NAME/VERSION/
 	 */
-	private function ensureExportDir(
-		required projectName,
-		version   = "1.0.0"
-	){
-		if ( structKeyExists( variables, "exportsDir" ) && directoryExists( variables.exportsDir ) ){
+	private function ensureExportDir( required projectName, version = "1.0.0" ){
+		if ( structKeyExists( variables, "exportsDir" ) && directoryExists( variables.exportsDir ) ) {
 			return;
 		}
 		// Prepare exports directory
 		variables.exportsDir = variables.artifactsDir & "/#projectName#/#arguments.version#";
 		directoryCreate( variables.exportsDir, true, true );
 	}
+
 }
