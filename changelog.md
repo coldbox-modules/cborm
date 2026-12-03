@@ -37,7 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - HQL entity and property names stay case-insensitive: bx-orm 2 resolves them to their declared case, and dynamic finders accept any case, including in `sortBy`.
 - One event handler: `cborm.models.EventHandler`. `BXEventHandler` is a deprecated alias.
-- `ORMPostNew` is announced once per `new()`, after the entity is autowired and populated.
+- `new()` gets its entity from `entityNew()`, so bx-orm's `postNew` event autowires it and announces `ORMPostNew` once, through the cborm `EventHandler` (set `ormSettings.eventHandling` and `eventHandler`), and `new()` then populates it. The entity is autowired once, and `ORMPostNew` fires before population.
 - The `HibernateTransaction` aspect and service transactions ride BoxLang `transaction{}`, and rely on it to roll back (no `request.cbox_aop_transaction` flag).
 - `exists()`, `countWhere()`, `deleteWhere()`, `deleteByID()`, `deleteAll()` and `getAll()` run on bx-orm criteria: properties are validated, and bulk deletes flush pending changes first.
 - `save()`, `delete()` and `saveAll()` flush every datasource their entities belong to.
@@ -58,6 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `executeQuery()` passed `ignorecase` to `ormExecuteQuery()`.
 - `ActiveEntity.getValidationResult()` was always null, and `isValid( includeFields )` ignored `includeFields`.
 - A `new()` nested in an entity's `postNew()` announced `ORMPostNew` twice.
+- [BOX-194](https://ortussolutions.atlassian.net/browse/BOX-194) `new()` kept an "in progress" counter in the request scope, shared by every thread of the request (cbq workers, scheduled tasks, `bx:thread`). Parallel `new()` calls failed with `The key [cbormEntityNewInProgress] was not located`, plain `entityNew()` calls in other threads were not autowired, and a counter left behind could stop autowiring for the rest of the request. The counter is gone: every new entity is autowired and announced by bx-orm's `postNew` event.
 
 ## [5.1.0] - 2026-09-08
 

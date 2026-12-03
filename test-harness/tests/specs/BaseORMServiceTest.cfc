@@ -191,13 +191,17 @@
 	}
 
 	function testNewWithEvents(){
-		ormService.setEventHandling( true );
-		var eventHandler = prepareMock( ormService.getORMEventHandler() ).$( "postNew" );
+		var events = [];
+		getController()
+			.getInterceptorService()
+			.listen( function( event, data ){
+				events.append( data.entityName );
+			}, "ORMPostNew" );
 
-		// Call it
+		// Call it: bx-orm's postNew event announces ORMPostNew through the cborm EventHandler
 		ormservice.new( "User" );
 
-		assertTrue( arrayLen( eventHandler.$callLog().postNew ) );
+		expect( events ).toInclude( "User" );
 	}
 
 	function testGet(){

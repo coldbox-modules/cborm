@@ -74,13 +74,17 @@ the quantified subqueries (`subGeAll`, `propertyLtSome`, ...) and the SQL log (`
 
 - New `ORMPostCommit` interception point: fired once an insert, update or delete is committed. Data: `entity`,
   `entityName`, `action`.
-- `ORMPostNew` is announced once per `new()`, after the entity is autowired and populated. A plain `entityNew()`
-  now announces it too.
+- `ORMPostNew` is announced once per new entity, by bx-orm's `postNew` event through the cborm `EventHandler`:
+  `entityNew()` and the services' `new()` alike. For `new()` it fires before the properties are populated (cborm 5
+  announced it after).
 - `ORMPreFlush` is announced on every flush, from bx-orm's `onFlush` and `onAutoFlush` events. Its data is
   `{ event }` (the Hibernate flush event) instead of cborm 5's entity list.
 - `ORMPostFlush` is declared but never announced: bx-orm has no after-flush event.
 - Entities created with `entityNew()`, `entityLoadOrNew()` and `entityLoadOrSave()` are now autowired, like loaded
   entities.
+- New entities, from `new()` too, are autowired by that `postNew` event, so autowiring needs the ORM settings below
+  (`eventHandling : true` and the cborm `eventHandler`), as it already did for loaded entities. cborm 5's `new()`
+  autowired without them. A service's own `eventHandling` flag no longer applies to `new()`.
 
 ### Resources
 

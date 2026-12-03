@@ -177,20 +177,14 @@ class extends="coldbox.system.remote.ColdboxProxy" {
 	}
 
 	/**
-	 * postNew autowires the entity and announces a coldbox interception: ORMPostNew. It is called by bx-orm's
-	 * entityNew(), entityLoadOrNew() and entityLoadOrSave(), and by the cborm services' new(). While a service's new() is
-	 * running, bx-orm's call is skipped: the service autowires the entity and announces the event itself once it is
-	 * populated.
+	 * postNew autowires the entity and announces a coldbox interception: ORMPostNew. bx-orm calls it from entityNew(),
+	 * entityLoadOrNew() and entityLoadOrSave(), which is also how the cborm services' new() gets its entity, so every new
+	 * entity is autowired and announced here, once, before it is populated.
 	 *
 	 * @entity     The new entity
 	 * @entityName The entity name, looked up when not given
 	 */
 	public void function postNew( any entity, any entityName ){
-		// A cborm service new() is in progress: it autowires and announces ORMPostNew itself
-		if ( ( request.cbormEntityNewInProgress ?: 0 ) > 0 ) {
-			return;
-		}
-
 		var args = { "entity" : arguments.entity, "entityName" : "" };
 
 		// Do we have an incoming name

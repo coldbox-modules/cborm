@@ -851,7 +851,9 @@ class accessors="true" {
 	/**
 	 * Get a new entity object by entity name and you can pass in the properties structre also to bind the entity with properties
 	 *
-	 * The entity is autowired, populated and then the `ORMPostNew` interception is announced (when event handling is on).
+	 * The entity is created with `entityNew()`, whose bx-orm `postNew` event lets the cborm `EventHandler` autowire it and
+	 * announce `ORMPostNew` (when the application sets `ormSettings.eventHandling` and `eventHandler`), and is then
+	 * populated.
 	 *
 	 * @entityName           The entity to create
 	 * @properties           The structure of data to populate the entity with. By default we will inspect for many-to-one, one-to-many and many-to-many relationships and compose them for you.
@@ -876,23 +878,8 @@ class accessors="true" {
 		exclude                      = "",
 		boolean ignoreTargetLists    = false
 	){
-		var eventHandler = getORMEventHandler();
-
-		// entityNew() fires bx-orm's own postNew event; the cborm handler skips it while this counter is above zero so
-		// ORMPostNew is announced once, below, after the entity is autowired and populated. A counter, not a flag, so a
-		// new() nested in an entity's own postNew() does not end the outer one's skip early.
-		request[ "cbormEntityNewInProgress" ] = ( request.cbormEntityNewInProgress ?: 0 ) + 1;
-		try {
-			var newEntity = entityNew( arguments.entityName );
-		} finally {
-			request.cbormEntityNewInProgress--;
-			if ( request.cbormEntityNewInProgress <= 0 ) {
-				request.delete( "cbormEntityNewInProgress" );
-			}
-		}
-
-		// Build and autowire
-		var entity = eventHandler.processEntityInjection( entityName: arguments.entityName, entity: newEntity );
+		// entityNew() fires bx-orm's postNew event: the cborm EventHandler autowires the entity and announces ORMPostNew
+		var entity = entityNew( arguments.entityName );
 
 		// Population of properties
 		if ( NOT structIsEmpty( arguments.properties ) ) {
@@ -907,11 +894,6 @@ class accessors="true" {
 				exclude              = arguments.exclude,
 				ignoreTargetLists    = arguments.ignoreTargetLists
 			);
-		}
-
-		// Event Handling? If enabled, call the postNew() interception
-		if ( getEventHandling() ) {
-			eventHandler.postNew( entity, arguments.entityName );
 		}
 
 		return entity;
