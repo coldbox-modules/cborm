@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-03
+
 ### Breaking Changes
 
 - cborm 6 is a pure BoxLang module: it requires BoxLang with the `bx-orm` 2 module (Hibernate 7). Adobe ColdFusion is no longer supported; use cborm 5.x. CFML applications run through `bx-compat-cfml`. See [UPGRADING.md](UPGRADING.md).
@@ -714,7 +716,8 @@ Remember this entity extends the Virtual Service, so we get all the features abo
 - Create first module version
 
 [4.4.0]: https://github.com/coldbox-modules/cborm/compare/13af593fa8a7bf2c4396e9be9d0dd0bb6899e935...v4.4.0
-[unreleased]: https://github.com/coldbox-modules/cborm/compare/v5.1.0...HEAD
+[unreleased]: https://github.com/coldbox-modules/cborm/compare/v6.0.0...HEAD
+[6.0.0]: https://github.com/coldbox-modules/cborm/compare/HEAD...v6.0.0
 [5.1.0]: https://github.com/coldbox-modules/cborm/compare/HEAD...v5.1.0
 [5.0.0]: https://github.com/coldbox-modules/cborm/compare/HEAD...v5.0.0
 [4.12.1]: https://github.com/coldbox-modules/cborm/compare/HEAD...v4.12.1
